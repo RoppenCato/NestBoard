@@ -50,6 +50,7 @@ Robin needs a free key from Trafikverket's own registration ("Trafikverkets öpp
 - Runs at logon via Task Scheduler task **"NestBoard"** (`pythonw.exe morgonskarm.py`, no time limit, restarts on crash).
 - Key in user env var `TRV_KEY`. Port is **8766** (8765 is used by the Game Developer project). Hub is named **"Lilla rara"** (192.168.0.38).
 - ~~Cast window and train filter: weekdays 06:00–09:30~~ → now: **cast weekdays 06–23, weekends/holidays 07–24**. Trains (Mälartåg only) are shown only **06:00–09:30 on workdays**; otherwise the train card is hidden and news/weather get bigger. Screen dims from 21:00.
+- During the train window the screen shows **only trains** (big rows: green "I tid", yellow row "+10 min · 07:30", red row "INSTÄLLT"), as many as fit; header shows temperature and dress advice for 07–09. Weather/news are hidden then.
 - Per-source refresh: trains 50 s (only inside train window), news 5 min, weather 15 min.
 - Tap any part (trains, weather, news, date line) for a big view; tap again or wait 90 s to go back. **Touch on the cast Hub is not yet confirmed working.**
 - News: SVT national + SVT Uppsala. Header: date, week, name days, holiday/flag day (sholiday.faboul.se).

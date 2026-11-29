@@ -379,12 +379,23 @@ h2{font-size:15px;color:#8b929b;font-weight:600;text-transform:uppercase;letter-
 /* Claude: Changed padding 7px -> 4px and font 24px -> 22px because 5 trains pushed the news off the bottom of the 600px screen. */
 /* .train{display:grid;grid-template-columns:80px 70px 1fr 60px;align-items:center;gap:10px;
 padding:7px 0;border-bottom:1px solid #232833;font-size:24px} */
+/* Claude: Rewrote the train styles so that trains are big and easy to read in the morning, and late/cancelled trains stand out: the whole row turns yellow (late) or red (cancelled) with a big status label.
 .train{display:grid;grid-template-columns:80px 70px 1fr 60px;align-items:center;gap:10px;
 padding:4px 0;border-bottom:1px solid #232833;font-size:22px}
 .train:last-child{border:0}
 .t{font-weight:700}.late{color:#f4b400}.cx{color:#ff5c5c}.cx .t{text-decoration:line-through}
 .sub{font-size:14px;color:#8b929b}.track{text-align:right;color:#8b929b;font-size:18px}
 .info{grid-column:1/-1;font-size:14px;color:#f4b400;margin-top:-4px}
+*/
+.train{display:grid;grid-template-columns:130px 1fr auto;align-items:center;gap:6px 18px;padding:10px 16px;
+border-radius:12px;margin-bottom:9px;background:#1b2028;border-left:10px solid #34a853}
+.train .t{font-size:48px;font-weight:800;line-height:1}
+.pill{display:inline-block;font-size:28px;font-weight:800;padding:6px 16px;border-radius:10px;background:#1e3a26;color:#7ee2a0}
+.late{background:#3b3210;border-left-color:#f4b400}.late .pill{background:#f4b400;color:#111}
+.cx{background:#401618;border-left-color:#ff5c5c}.cx .pill{background:#ff5c5c;color:#fff}.cx .t{text-decoration:line-through;color:#ff9c9c}
+.tr{text-align:right}.tr .trk{font-size:28px;font-weight:700}.tr .arr{font-size:18px;color:#a9afb7}
+.info{grid-column:1/-1;font-size:19px;color:#ffd666}
+.sub{font-size:14px;color:#8b929b}
 .bottom{display:grid;grid-template-columns:1fr 1.4fr;gap:14px}
 #now{display:flex;align-items:center;gap:12px;font-size:40px;font-weight:700}
 #hours{display:flex;gap:14px;margin-top:8px;font-size:15px;color:#c4c8ce}
@@ -409,6 +420,12 @@ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .notrains .bottom{grid-template-columns:1fr 1.6fr}.notrains #now{font-size:56px}.notrains #hours{font-size:18px;gap:20px}
 .wtom{margin-top:14px;font-size:16px;color:#c4c8ce;line-height:1.6;border-top:1px solid #232833;padding-top:10px}
 body.dim{filter:brightness(.45)}
+/* Claude: Added .trainmode: during the train window only the trains are shown (plus clock, date and a small weather line in the header). */
+body.trainmode{grid-template-rows:auto 1fr}
+.trainmode .bottom{display:none}
+.trainmode section[data-v=trains]{overflow:hidden;background:none;padding:0}
+#hw{display:none;font-size:24px;font-weight:700}#hw .muted{font-weight:400;font-size:16px}
+.trainmode #hw{display:block}
 .src{display:inline-block;font-size:11px;font-weight:700;color:#0e1116;background:#8ab4f8;border-radius:4px;padding:1px 5px;margin-right:6px;vertical-align:2px}
 #detail{display:none;position:fixed;inset:0;background:#0e1116;padding:18px 22px;overflow:hidden;cursor:pointer}
 #detail .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
@@ -423,8 +440,10 @@ display:flex;align-items:center;justify-content:center;font-size:26px;font-weigh
 .art .txt{font-size:24px;line-height:1.5;color:#d6d9de}
 .qr{background:#fff;padding:10px;border-radius:10px}
 .qrt{font-size:14px;color:#8b929b;text-align:center;margin-top:6px}
-.big .train{font-size:22px;padding:6px 0}
-.other{grid-column:1/-1;font-size:13px;color:#8b929b;margin-top:-4px}
+/* .big .train{font-size:22px;padding:6px 0} */
+.big .train{padding:5px 12px;margin-bottom:6px;border-left-width:8px}.big .train .t{font-size:30px}
+.big .pill{font-size:19px;padding:3px 10px}.big .tr .trk{font-size:20px}.big .tr .arr{font-size:15px}.big .info{font-size:15px}
+.other{grid-column:1/-1;font-size:14px;color:#a9afb7}
 .wdays{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .wd h3{font-size:24px;margin-bottom:4px}.wd .bigt{font-size:56px;font-weight:700}
 .wd .row{color:#c4c8ce;font-size:17px;margin:6px 0 14px}
@@ -454,7 +473,10 @@ display:flex;align-items:center;justify-content:center;font-size:26px;font-weigh
  <div class="card"><h2>Nyheter</h2><ul id="news"></ul></div>
 </section>
 -->
-<header><div style="display:flex;align-items:baseline;gap:16px" data-v="day"><div id="clock">--:--</div><div id="day"></div></div><div class="muted" id="upd"></div></header>
+<!-- Claude: Changed so that the right side of the header can show a small weather line (#hw) when only the trains are shown. -->
+<!-- <header><div style="display:flex;align-items:baseline;gap:16px" data-v="day"><div id="clock">--:--</div><div id="day"></div></div><div class="muted" id="upd"></div></header> -->
+<header><div style="display:flex;align-items:baseline;gap:16px" data-v="day"><div id="clock">--:--</div><div id="day"></div></div>
+<div style="text-align:right"><div id="hw" data-v="weather"></div><div class="muted" id="upd"></div></div></header>
 <section class="card" data-v="trains"><h2>Knivsta → Stockholm C</h2><div id="trains"></div></section>
 <section class="bottom">
  <div class="card" data-v="weather"><h2>Väder Knivsta</h2><div id="weather"></div></div>
@@ -503,6 +525,13 @@ async function load(){
   // Claude: Added so that outside the train window the train card is hidden, all news are shown and the weather card also shows the day ahead.
   document.body.classList.toggle("notrains",!d.train_window);
   const wd=d.weather&&d.weather.days;
+  // Claude: Added so that during the train window only the trains are shown, with temperature and dress advice in the header.
+  document.body.classList.toggle("trainmode",!!d.train_window);
+  $("hw").innerHTML=w&&!d.weather_error?`${w.icon} ${w.temp}° <span class="muted">känns som ${w.feels}°</span>`+
+   (wd&&wd[0]?`<div class="muted">🚶 ${esc(wd[0].dress_am)}</div>`:""):"";
+  // Claude: Added so that only whole trains are shown: rows that don't fit on the screen are removed (disruption notes make rows taller).
+  const ts=document.querySelector("section[data-v=trains]"),tb=$("trains");
+  while(d.train_window&&ts.scrollHeight>ts.clientHeight+1&&tb.children.length>1)tb.lastElementChild.remove();
   if(!d.train_window&&wd&&!d.weather_error){
    const x=new Date().getHours()>=16?wd[1]:wd[0];
    if(x)$("weather").innerHTML+=`<div class="wtom"><b>${x.name}</b> ${x.icon} ${x.max}° / ${x.min}° · 💧 ${x.rain_pct}%<br>`+
@@ -510,6 +539,9 @@ async function load(){
   }
   $("news").innerHTML=d.news_error?`<li class="err">${esc(d.news_error)}</li>`:
    d.news.filter(n=>n.top||!d.train_window).map(n=>`<li>${n.src!=="SVT"?`<span class="src">${esc(n.src)}</span>`:""}${esc(n.title)}</li>`).join("");
+  // Claude: Added so that only whole headlines are shown (long headlines wrap to two lines and pushed the last one half off the screen).
+  const nl=$("news");
+  while(!d.train_window&&nl.scrollHeight>nl.clientHeight+1&&nl.children.length>1)nl.lastElementChild.remove();
   // Claude: Added so that an open big view is refreshed with the new data too.
   // Claude: Changed to render() so that the back button and QR code are kept when the data refreshes.
   // D=d; if(V)$("detail").innerHTML=views[V]();
@@ -521,13 +553,25 @@ async function load(){
 
 // Claude: Added the big views. Tap a part to open it, tap anywhere to go back; it also goes back by itself after 90 s.
 let D=null,V=null,T=null;
+// Claude: Rewrote trow() so that each train is a big row with a status label: green "I tid", yellow "+10 min · 07:30" or red "INSTÄLLT"; the new arrival time is shown if it has changed.
+// function trow(t,big){
+//  return `<div class="train ${t.cancelled?"cx":t.delay>0?"late":""}">
+//   <div class="t">${t.time}</div>
+//   <div>${t.cancelled?"Inställt":t.new?t.new:""}</div>
+//   <div class="sub">${esc(t.product)} · framme ${big&&t.arrive_new&&t.arrive_new!==t.arrive?`<s>${t.arrive}</s> ${t.arrive_new}`:t.arrive}${t.delay>0&&!t.cancelled?" · +"+t.delay+" min":""}</div>
+//   <div class="track">${t.track?"Spår "+esc(t.track):""}</div>
+//   ${t.info?`<div class="info">${esc(t.info)}</div>`:""}
+//   ${big&&t.other&&t.other.length?`<div class="other">${t.other.map(esc).join(" · ")}</div>`:""}</div>`;
+// }
 function trow(t,big){
- return `<div class="train ${t.cancelled?"cx":t.delay>0?"late":""}">
+ const late=!t.cancelled&&t.delay>0;
+ const pill=t.cancelled?"INSTÄLLT":late?`+${t.delay} min · ${esc(t.new)}`:"I tid";
+ const arr=!t.cancelled&&t.arrive_new&&t.arrive_new!==t.arrive?`<s>${t.arrive}</s> ${t.arrive_new}`:t.arrive;
+ return `<div class="train ${t.cancelled?"cx":late?"late":""}">
   <div class="t">${t.time}</div>
-  <div>${t.cancelled?"Inställt":t.new?t.new:""}</div>
-  <div class="sub">${esc(t.product)} · framme ${big&&t.arrive_new&&t.arrive_new!==t.arrive?`<s>${t.arrive}</s> ${t.arrive_new}`:t.arrive}${t.delay>0&&!t.cancelled?" · +"+t.delay+" min":""}</div>
-  <div class="track">${t.track?"Spår "+esc(t.track):""}</div>
-  ${t.info?`<div class="info">${esc(t.info)}</div>`:""}
+  <div><span class="pill">${pill}</span></div>
+  <div class="tr"><div class="trk">${t.track?"Spår "+esc(t.track):""}</div><div class="arr">framme ${arr}</div></div>
+  ${t.info?`<div class="info">⚠ ${esc(t.info)}</div>`:""}
   ${big&&t.other&&t.other.length?`<div class="other">${t.other.map(esc).join(" · ")}</div>`:""}</div>`;
 }
 // Claude: Changed the hint text since there is now a big back button at the bottom.
